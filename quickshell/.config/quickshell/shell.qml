@@ -2,12 +2,12 @@
 
 import Quickshell
 
-import "./modules/applicationLauncher/"
+import "./app_launcher"
 import "./modules/horizontalBar/"
 import "./modules/notification/"
 
 ShellRoot {
-    ApplicationLauncher { }
-    HorizontalBar { }
-    Notification { }
+    HorizontalBar {}
+    Notification {}
+    AppLauncher {}
 }

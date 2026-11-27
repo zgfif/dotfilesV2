@@ -29,7 +29,7 @@ Rectangle {
         text: BluetoothUtils.indicator(bluetoothAdapter)
 
         font {
-            pixelSize: AppState.defaultFontSize
+            pixelSize: AppState.bluetoothFontSize
             bold: AppState.defaultFontBold
         }
     }

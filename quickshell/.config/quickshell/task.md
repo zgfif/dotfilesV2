@@ -1,3 +1,5 @@
+.
+
 Как работает app Launcher.
 
 1. Загружается Quickshell. Как только загрузилась панель `appLauncher` происходит следующее:
@@ -56,16 +58,8 @@ Cделать так, чтобы консольные приложения (Neov
 
 ### Task 9 (pending):
 
-Решить баг
+Когда appLauncher становиться видимым:
 
-```Shell
- WARN: Could not load icon "hwloc" at size QSize(30, 30) from request
-  WARN: Could not load icon "preferences-system-network" at size QSize(30, 30) from request
-  WARN: Could not load icon "network-wired" at size QSize(30, 30) from request
-  WARN: Could not load icon "hwloc" at size QSize(30, 30) from request
-  WARN: Could not load icon "preferences-system-network" at size QSize(30, 30) from request
-  WARN: Could not load icon "network-wired" at size QSize(30, 30) from request
-  WARN: Could not load icon "network-wired" at size QSize(30, 30) from request
-```
-
-### Task 10 (pending):
+1. проверяешь наличие файла ~/.local/share/quickshell/launched_files.json
+2. читаешь файл и преобразуешь данные в js объект previouslyLaunchedApps.
+3. сортируешь previouslyLaunchedApps по count.

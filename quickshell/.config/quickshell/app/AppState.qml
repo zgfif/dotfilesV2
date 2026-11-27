@@ -22,6 +22,9 @@ QtObject {
     property string timeFormat: "hh:mm"
     property string dateFormat: "dddd dd \nMMM yyyy"
 
+    // Bluetooth parameters:
+    property int bluetoothFontSize: 14
+
     // Font parameters:
     property int defaultFontSize: 12
     property bool defaultFontBold: true

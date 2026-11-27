@@ -1,6 +1,6 @@
 // battery.js
 
-const BATTERY_ICONS = [
+const DISCHARGING_ICONS = [
     "󰁺", 
     "󰁻", 
     "󰁼", 
@@ -14,6 +14,84 @@ const BATTERY_ICONS = [
 ]
 
 
+const CHARGING_ICONS = [
+    "󰢜", // 10
+    "󰂆", // 20
+    "󰂇", // 30
+    "󰂈", // 40
+    "󰢝", // 50
+    "󰂉", // 60
+    "󰢞", // 70
+    "󰂊", // 80
+    "󰂋", // 90
+    "󰂅", // 100
+]
+
+
+function getDischargingIcon(level) {
+    if (level <= 0.1)
+        return DISCHARGING_ICONS[0]
+
+    if (level <= 0.2)
+        return DISCHARGING_ICONS[1]
+    
+    if (level <= 0.3)
+        return DISCHARGING_ICONS[2]
+
+    if (level <= 0.4)
+        return DISCHARGING_ICONS[3]
+
+    if (level <= 0.5)
+        return DISCHARGING_ICONS[4]
+
+    if (level <= 0.6)
+        return DISCHARGING_ICONS[5]
+    
+    if (level <= 0.7)
+        return DISCHARGING_ICONS[6]
+    
+    if (level <= 0.8)
+        return DISCHARGING_ICONS[7]
+    
+    if (level <= 0.9)
+        return DISCHARGING_ICONS[8]
+    
+    return DISCHARGING_ICONS[9]
+}
+
+
+
+function getChargingIcon(level) {
+    if (level <= 0.1)
+        return CHARGING_ICONS[0]
+
+    if (level <= 0.2)
+        return CHARGING_ICONS[1]
+    
+    if (level <= 0.3)
+        return CHARGING_ICONS[2]
+
+    if (level <= 0.4)
+        return CHARGING_ICONS[3]
+
+    if (level <= 0.5)
+        return CHARGING_ICONS[4]
+
+    if (level <= 0.6)
+        return CHARGING_ICONS[5]
+    
+    if (level <= 0.7)
+        return CHARGING_ICONS[6]
+    
+    if (level <= 0.8)
+        return CHARGING_ICONS[7]
+    
+    if (level <= 0.9)
+        return CHARGING_ICONS[8]
+    
+    return CHARGING_ICONS[9]
+}
+
 
 function getDevice(UPower) {
     return UPower.devices.values.find(
@@ -23,40 +101,24 @@ function getDevice(UPower) {
 
 
 
-function indicator(battery) {
+function indicator(battery, deviceState) {
     if (!battery)
         return "?"
 
+    const status = getStatus(battery, deviceState)
+
     const level = battery.percentage
 
-    if (level <= 0.1)
-        return BATTERY_ICONS[0]
+    if (status === "Fully charged")
+        return "󰁹"
 
-    if (level <= 0.2)
-        return BATTERY_ICONS[1]
+    if (status === "Discharging")
+        return getDischargingIcon(level)
     
-    if (level <= 0.3)
-        return BATTERY_ICONS[2]
-
-    if (level <= 0.4)
-        return BATTERY_ICONS[3]
-
-    if (level <= 0.5)
-        return BATTERY_ICONS[4]
-
-    if (level <= 0.6)
-        return BATTERY_ICONS[5]
+    if (status === "Charging")
+        return getChargingIcon(level)
     
-    if (level <= 0.7)
-        return BATTERY_ICONS[6]
-    
-    if (level <= 0.8)
-        return BATTERY_ICONS[7]
-    
-    if (level <= 0.9)
-        return BATTERY_ICONS[8]
-    
-    return BATTERY_ICONS[9]
+    return "?"
 }
 
 

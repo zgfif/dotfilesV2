@@ -8,6 +8,11 @@ install stow:
 sudo pacman -S stow
 ```
 
+open directory:
+```
+cd dotfilesV2
+```
+
 then perform stow:
 ```bash
 stow dunst hypr kitty rofi starship waybar vim

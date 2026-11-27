@@ -7,7 +7,7 @@ function indicator(bluetoothAdapter) {
     if (!getConnectedDevice(bluetoothAdapter))
         return "󰂯"
 
-    return "󰂰"
+    return "󰂱"
 }
 
 

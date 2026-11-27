@@ -23,7 +23,7 @@ Rectangle {
         anchors.centerIn: parent
 
         color: AppState.defaultTextColor
-        text: BatteryUtils.indicator(battery.device)
+        text: BatteryUtils.indicator(battery.device, UPowerDeviceState)
 
         font {
             pixelSize: AppState.defaultFontSize
