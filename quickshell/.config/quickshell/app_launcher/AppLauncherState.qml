@@ -3,13 +3,12 @@ import QtQuick
 import QtCore
 import Quickshell
 
+
+
 QtObject {
     id: root
 
     property var launchedApps: { apps: [] }
-
-    property string searchColor: "red"
-    property int fontSize: 18
 
     property var _settings: Settings {
         location: "file://" + Quickshell.statePath("app-launcher.ini")

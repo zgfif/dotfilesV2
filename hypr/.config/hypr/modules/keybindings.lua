@@ -17,12 +17,11 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + f4", hl.dsp.exec_cmd("~/.config/hypr/scripts/powermenu.sh"))
 
-hl.bind(mainMod .. " + A", hl.dsp.global("quickshell:appLauncher"))
-
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot --mode=window"))
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot --mode=region"))
 
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(progs.menu))
+hl.bind(mainMod .. " + SPACE", hl.dsp.global("quickshell:appLauncher"))
+-- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(progs.menu))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

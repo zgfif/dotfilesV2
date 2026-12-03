@@ -1,19 +1,18 @@
 // AppLauncher.qml
 
-import Quickshell // for PanelWindow component
-import Quickshell.Hyprland // for GlobalShortcut component
 import QtQuick // for Rectangle component
 import QtQuick.Controls // for TextField
+
+import Quickshell // for PanelWindow component
+import Quickshell.Hyprland // for GlobalShortcut component
 import Quickshell.Wayland // for WlrLayershell
+
 import './appLauncher.js' as LauncherUtility
 
-import QtQuick.Layouts
 
 
 PanelWindow {    
     id: appLauncher
-
-    WlrLayershell.namespace: "quickshell-appLauncher" // used for blur effect in Hyprland configuration (layer-rule).
 
     WlrLayershell.keyboardFocus: appLauncher.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None // get keyboard focus if is visible.
     WlrLayershell.layer: WlrLayer.Overlay // panel window above all windows.
@@ -23,13 +22,7 @@ PanelWindow {
     property var launchedApps: AppLauncherState.launchedApps.apps
         
     color: "transparent"
-    
-    // add blur effect for application window.
-    // BackgroundEffect.blurRegion: Region {
-    //     item: blurRect
-    //     radius: blurRect.radius
-    // }
-    
+
     anchors {
         top: true
         left: true
@@ -42,7 +35,8 @@ PanelWindow {
     onVisibleChanged: {
         appsModel.clear()
 
-        if (visible) { fillModelWithApps() }
+        if (visible)
+            fillModelWithApps()
     }
 
     function toggleVisibility() { appLauncher.visible = !appLauncher.visible }
@@ -139,7 +133,7 @@ PanelWindow {
         
         anchors.centerIn: parent
 
-        color: Qt.rgba(36 / 255, 38 / 255, 43 / 255, 0.1)
+        color: "#000000"
         
         radius: 14
         
@@ -165,7 +159,7 @@ PanelWindow {
 
             radius: 8
 
-            color: Qt.rgba(56 / 255, 59 / 255, 66 / 255, 0.55)
+            color: "#1F1F1F"
             
             border {
                 width: 1
@@ -174,19 +168,22 @@ PanelWindow {
 
             TextInput {
                 id: searchInput
-                
-                anchors.fill: parent
+
+                anchors {
+                    fill: parent        
+                    leftMargin: 12
+                    rightMargin: 12
+                }
 
                 verticalAlignment: Text.AlignVCenter
-                
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
 
-                font.pixelSize: 14
-
-                color: "#E4E6EB"
+                clip: true
 
                 focus: true
+
+                color: "#E4E6EB"
+                
+                font.pixelSize: 14
 
                 Keys.onEscapePressed: {
                     clear()
@@ -210,26 +207,27 @@ PanelWindow {
                     
                     verticalAlignment: TextInput.AlignVCenter
                     
-                    text: "drun"
-                    color: "#888D96"
                     visible: searchInput.text.length > 0 ? false : true
-
+                    
+                    color: "#888D96"
+                    
                     font: searchInput.font
+                    
+                    text: "drun"
                 }
             }
-
-
         }
 
         // rectangle for apps list.
         Rectangle {
             implicitWidth: parent.width - 20
-
             implicitHeight: appLauncherWindow.height - searchRectangle.height - 20
 
-            anchors.top: searchRectangle.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.topMargin: 10
+            anchors {
+                top: searchRectangle.bottom
+                topMargin: 10
+                horizontalCenter: parent.horizontalCenter
+            }
 
             color: "transparent"
 
@@ -251,5 +249,10 @@ PanelWindow {
     GlobalShortcut {
         name: "appLauncher"
         onPressed: toggleVisibility()
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: hide()
     }
 }

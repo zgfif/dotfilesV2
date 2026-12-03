@@ -56,10 +56,7 @@ Cделать так, чтобы консольные приложения (Neov
 
 При нахождении на первом элементе нажимаем  `Up` переходим на самый низ.
 
-### Task 9 (pending):
-
-Когда appLauncher становиться видимым:
-
-1. проверяешь наличие файла ~/.local/share/quickshell/launched_files.json
-2. читаешь файл и преобразуешь данные в js объект previouslyLaunchedApps.
-3. сортируешь previouslyLaunchedApps по count.
+### Task 9 (DONE):
+Add ability to pause/play audio playing
+Add ability to go to next/previous track during playing.
+Add cover 

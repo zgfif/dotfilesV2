@@ -101,11 +101,11 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     rounding    = 0,
 -- })
 
-hl.layer_rule({ 
-  match = { namespace ="quickshell-appLauncher" }, 
-  blur = true, 
-  ignore_alpha = 0.01 
-})
+-- hl.layer_rule({ 
+--   match = { namespace ="quickshell-appLauncher" }, 
+--   blur = true, 
+--   ignore_alpha = 0.01 
+-- })
 
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more

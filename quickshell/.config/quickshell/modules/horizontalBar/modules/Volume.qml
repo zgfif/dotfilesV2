@@ -4,6 +4,7 @@ import QtQuick
 
 import Quickshell
 
+import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 
 import "../../../app"
@@ -15,7 +16,8 @@ Rectangle {
     readonly property PwNode audioSink: Pipewire.defaultAudioSink
     readonly property real level: VolumeUtils.getVolume(audioSink)
     readonly property bool muted: VolumeUtils.isMuted(audioSink)
-    
+    readonly property var player: Mpris.players.values.filter(player => player.canTogglePlaying)[0]
+
     width: 30
     height: 30
 
@@ -41,6 +43,7 @@ Rectangle {
         id: hover
     }
 
+    // appears after hovering on volume icon
     PopupWindow {
         anchor.item: volume
         
@@ -69,5 +72,16 @@ Rectangle {
                 text: VolumeUtils.tooltip(level, muted)
             }
         }
+    }
+
+    TapHandler {
+        onTapped: { 
+            musicPopup.visible = !musicPopup.visible
+            // console.log(player.canPlay)
+        }
+    }
+
+    MusicPopup {
+        id: musicPopup
     }
 }

@@ -3,19 +3,15 @@ import Quickshell.Widgets // for IconImage
 import Quickshell
 
 Rectangle {
-    required property string name
     required property var app
+    required property string name
     
     width: 380
     height: 40
 
     radius: 8
 
-    color: ListView.isCurrentItem ? Qt.rgba(56 / 255, 59 / 255, 66 / 255, 0.55) : "transparent"
-
-    // border.width: ListView.isCurrentItem ? 1 : 0
-
-    // border.color: Qt.rgba(166 / 255, 152 / 255, 224 / 255, 0.35)
+    color: ListView.isCurrentItem ? "#1F1F1F" : "transparent"
 
     // rectangle for icon
     Rectangle {
@@ -31,29 +27,27 @@ Rectangle {
             source: Quickshell.iconPath(app.icon)
             implicitSize: 20
         }
-
     }
 
     // rectangle for text
     Rectangle {
-        anchors.left: iconRect.right
-        height: 40
         width: 300
+        height: 40
 
-        color: "transparent"
+        anchors.left: iconRect.right
      
+        color: "transparent"
+
         Text {
-
             anchors.fill: parent
-
+            
             verticalAlignment: Text.AlignVCenter
-
-            text: name
-
+            
             color: "white"
+
+            elide: Text.ElideRight
+            
+            text: name
         }
-
     }
-
-
 }
